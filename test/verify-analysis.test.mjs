@@ -655,7 +655,7 @@ test('evidence claims and files are exclusive and preserve an earlier attempt', 
 const projectRoot = fileURLToPath(new URL('../', import.meta.url));
 const proxyRoot =
   process.env.SAP_QUALIFICATION_PROXY_ROOT ||
-  path.resolve(projectRoot, '../sap-aic-openai-proxy');
+  path.resolve(projectRoot, '../../private/sap-aic-openai-proxy');
 const hasProxy = await access(path.join(proxyRoot, 'src/server.mjs')).then(
   () => true,
   () => false,
