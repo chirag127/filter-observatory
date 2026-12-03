@@ -4,13 +4,13 @@
 
 - [Workspace policy](../../../../../AGENTS.md)
 - [Repository collection policy](../../../../../repos/AGENTS.md)
-- [Public-project policy](../../../../../docs/okf/agent-policies/public-project.md)
+- [Public-project policy](../../../../../docs/`C:/ws/okf/projects/filter-observatory.md`agent-policies/public-project.md)
 - Automation category policy: `../AGENTS.md` is currently absent. Read it when restored;
   the linked workspace, collection, and public-project policies remain applicable.
-- [Repository layout](../../../../../docs/okf/concepts/repository-layout.md)
-- [Instruction conventions](../../../../../docs/okf/concepts/agent-instruction-conventions.md)
-- Canonical [project index](../../../../../docs/okf/filter-observatory/index.md) and
-  [design](../../../../../docs/okf/filter-observatory/design.md)
+- [Repository layout](../../../../../docs/`C:/ws/okf/projects/filter-observatory.md`concepts/repository-layout.md)
+- [Instruction conventions](../../../../../docs/`C:/ws/okf/projects/filter-observatory.md`concepts/agent-instruction-conventions.md)
+- Canonical [project index](../../../../../docs/`C:/ws/okf/projects/filter-observatory.md`filter-observatory/index.md) and
+  [design](../../../../../docs/`C:/ws/okf/projects/filter-observatory.md`filter-observatory/design.md)
 
 ## Repository and documentation ownership
 
@@ -97,7 +97,9 @@ operation, not a CI side effect. Local Docker verification requires a running da
 a successful standalone lint command does not establish a successful container run.
 
 Setup, local configuration and live-operation commands belong in the canonical
-[operations guide](../../../../../docs/okf/filter-observatory/operations.md).
+[operations guide](../../../../../docs/`C:/ws/okf/projects/filter-observatory.md`filter-observatory/operations.md).
 Live verification scripts require explicit opt-in and fresh evidence directories;
 inspect their previous receipts before retrying. Do not infer commands from shared
 scheduled-job policies.
+
+## OKF
