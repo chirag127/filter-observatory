@@ -43,6 +43,32 @@ The canonical [setup and operations guide](../../../../../docs/okf/filter-observ
 covers installation, worker pairing, configuration, annotations and reproducible runs.
 Run `node src/cli.mjs --help` for the implemented CLI.
 
+```sh
+npm install                      # root worker and dashboard
+node src/cli.mjs init            # create local settings and connection token
+npm start                        # same as: node src/cli.mjs serve
+npm test                         # node --test test/*.test.mjs
+npm run check                    # syntax check of cli.mjs and server.mjs
+npm run build:companion          # WXT companion build (Chrome)
+```
+
+### Configuration
+
+State lives in `FILTER_OBSERVATORY_STATE_DIR`, or `%LOCALAPPDATA%/FilterObservatory`
+(`~/.local/share/FilterObservatory` elsewhere). Pass `--state-dir` to override.
+`init` writes `config.json` there. Edit it to enable a provider, choose the browser and
+configure publication, then restart the worker.
+
+### Project layout
+
+- `src/` worker, CLI, HTTP server, store, capture, analysis, catalog, corpus, reports.
+- `public/` local dashboard (`index.html`, `app.mjs`, `styles.css`).
+- `companion/` WXT browser extension (TypeScript) with its own tests.
+- `scripts/` opt-in live verification scripts (`verify-analysis.mjs`, `verify-browser.mjs`).
+- `test/` Node test runner suites and fixtures.
+- `contributions/` dated upstream patches and receipts.
+- `okf/` repository knowledge bundle ([index](okf/index.md)).
+
 ## Canonical documentation
 
 Workspace-relative links to the single-source OKF notes:
