@@ -1,27 +1,12 @@
 # Filter Observatory
 
-## Required reading
+## Required reading and ownership
 
-- [Workspace policy](../../../../../AGENTS.md)
-- [Repository collection policy](../../../../../repos/AGENTS.md)
-- [Public-project policy](../../../../../docs/`C:/ws/okf/projects/filter-observatory.md`agent-policies/public-project.md)
-- Automation category policy: `../AGENTS.md` is currently absent. Read it when restored;
-  the linked workspace, collection, and public-project policies remain applicable.
-- [Repository layout](../../../../../docs/`C:/ws/okf/projects/filter-observatory.md`concepts/repository-layout.md)
-- [Instruction conventions](../../../../../docs/`C:/ws/okf/projects/filter-observatory.md`concepts/agent-instruction-conventions.md)
-- Canonical [project index](../../../../../docs/`C:/ws/okf/projects/filter-observatory.md`filter-observatory/index.md) and
-  [design](../../../../../docs/`C:/ws/okf/projects/filter-observatory.md`filter-observatory/design.md)
-
-## Repository and documentation ownership
-
-This public project is registered at `repos/own/public/automation/filter-observatory` in
-`C:\ws\.gitmodules`, with origin `https://github.com/chirag127/filter-observatory.git`.
-Preserve its repository identity and submodule registration during local path maintenance.
-
-Canonical research, design, and operational notes belong only in
-`C:\ws\docs\okf\filter-observatory\`. Link them from this repository; do not copy research
-or create a project-local documentation mirror. Keep `CLAUDE.md` as exactly `@AGENTS.md`
-followed by one LF newline.
+Read the [workspace instructions](../../../../AGENTS.md).
+Preserve this project's repository identity and submodule registration during local path maintenance.
+Keep canonical research, design, and operational notes centralized in the workspace;
+do not copy research or create a project-local documentation mirror.
+Locate current canonical notes through the workspace instructions.
 
 ## Scope and evidence
 
@@ -96,10 +81,7 @@ Reports go to excluded `megalinter-reports/`. PowerShell uses PSScriptAnalyzer's
 operation, not a CI side effect. Local Docker verification requires a running daemon;
 a successful standalone lint command does not establish a successful container run.
 
-Setup, local configuration and live-operation commands belong in the canonical
-[operations guide](../../../../../docs/`C:/ws/okf/projects/filter-observatory.md`filter-observatory/operations.md).
+Locate setup, local configuration, and live-operation guidance in the canonical workspace notes.
 Live verification scripts require explicit opt-in and fresh evidence directories;
 inspect their previous receipts before retrying. Do not infer commands from shared
 scheduled-job policies.
-
-## OKF
