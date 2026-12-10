@@ -1,9 +1,7 @@
 # Filter Observatory companion
 
 WXT browser companion for the [Filter Observatory project](../README.md).
-Canonical [design and limitations](../../../../../../docs/okf/filter-observatory/design.md)
-and [module contracts](../../../../../../docs/okf/filter-observatory/module-contracts.md)
-are maintained in the workspace documentation.
+See the project [knowledge bundle](../okf/index.md) for architecture and commands.
 
 ## Rebuild this source archive
 

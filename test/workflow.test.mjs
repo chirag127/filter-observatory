@@ -302,7 +302,7 @@ test(
     const worker = createWorker({
       store,
       config,
-      env: { PROXY_API_KEY: 'fixture-provider-key' },
+      env: { OPENAI_API_KEY: 'fixture-provider-key' },
       publisher: createGitHubPublisher({ token: 'fixture-github-token', apiBase: github.base }),
     });
     const server = createHttpServer({ store, config, worker, token: 'fixture-worker-token' });

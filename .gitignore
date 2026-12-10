@@ -9,6 +9,7 @@ coverage/
 test-results/
 *.sqlite*
 *.log
+logs/
 .env
 .env.*
 !.env.example

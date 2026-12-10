@@ -324,7 +324,7 @@ function mapped(request) {
   };
 }
 const endpoint =
-  'https://sap-fixture.invalid/aic/llm/api/v1/completionV2?workspace=fixture&resourceGroupId=fixture';
+  'https://upstream-fixture.invalid/aic/llm/api/v1/completionV2?workspace=fixture&resourceGroupId=fixture';
 const initFor = (request) => ({
   method: 'POST',
   redirect: 'manual',
@@ -381,7 +381,7 @@ test('guard rejects altered bytes, swapped images, route/version/output-limit ch
   });
   guard.select(fixture, request);
   for (const [url, init] of [
-    ['https://sap-fixture.invalid/', { method: 'GET', redirect: 'manual' }],
+    ['https://upstream-fixture.invalid/', { method: 'GET', redirect: 'manual' }],
     [endpoint, { ...initFor(request), redirect: 'follow' }],
     ['https://other.invalid/aic/llm/api/v1/completionV2', initFor(request)],
   ])
@@ -653,13 +653,16 @@ test('evidence claims and files are exclusive and preserve an earlier attempt', 
 });
 
 const projectRoot = fileURLToPath(new URL('../', import.meta.url));
-const proxyRoot =
-  process.env.SAP_QUALIFICATION_PROXY_ROOT ||
-  path.resolve(projectRoot, '../../private/sap-aic-openai-proxy');
-const hasProxy = await access(path.join(proxyRoot, 'src/server.mjs')).then(
-  () => true,
-  () => false,
-);
+// Optional loopback checks run only against a proxy checkout named by QUALIFICATION_PROXY_ROOT.
+const proxyRoot = process.env.QUALIFICATION_PROXY_ROOT
+  ? path.resolve(process.env.QUALIFICATION_PROXY_ROOT)
+  : '';
+const hasProxy =
+  Boolean(proxyRoot) &&
+  (await access(path.join(proxyRoot, 'src/server.mjs')).then(
+    () => true,
+    () => false,
+  ));
 const loadProxy = async () =>
   Object.assign(
     {},
@@ -936,7 +939,7 @@ async function sessionFixture(root, overrides = {}) {
   await writeFile(
     sessionFile,
     JSON.stringify({
-      baseUrl: 'https://sap-fixture.invalid',
+      baseUrl: 'https://upstream-fixture.invalid',
       workspace: 'fixture',
       resourceGroupId: 'fixture',
       deploymentId: 'fixture',

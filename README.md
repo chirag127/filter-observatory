@@ -8,9 +8,8 @@ controlled current-Chrome capture, and desktop/narrow dashboard flows have verif
 evidence. The pinned Tranco 46YVX cohort has 300 recorded attempts: **170 captures,
 129 failures and one preserved cancellation**. Cleanup and historical-evidence preservation
 passed; filter effectiveness remains unassessed. Native companion installation/Ctrl+Q and live upstream
-delivery remain unverified. SAP production classification did not meet its bounded
-qualification criteria. See the [delivery ledger](../../../../../docs/okf/filter-observatory/tasks/2026-11-21-initial-delivery.md)
-for revision-bound checks, remaining work, and resumable run state.
+delivery remain unverified. Production classification through the tested provider did not
+meet its bounded qualification criteria.
 
 ## Workflow
 
@@ -42,8 +41,6 @@ pages and times; catalog maintenance and lexical compatibility checks are separa
 
 Use Node.js **22.22.2+, 24.15+, or 26+** on the supported release lines. Runtime
 captures, settings, tokens and SQLite data live outside this public checkout.
-The canonical [setup and operations guide](../../../../../docs/okf/filter-observatory/operations.md)
-covers installation, worker pairing, configuration, annotations and reproducible runs.
 Run `node src/cli.mjs --help` for the implemented CLI.
 
 ```sh
@@ -65,6 +62,11 @@ State lives in `FILTER_OBSERVATORY_STATE_DIR`, or `%LOCALAPPDATA%/FilterObservat
 `init` writes `config.json` there. Edit it to enable a provider, choose the browser and
 configure publication, then restart the worker.
 
+The default provider is an OpenAI-compatible Chat Completions endpoint
+(`https://api.openai.com/v1`) that reads its key from the `OPENAI_API_KEY` environment
+variable. It stays disabled until you set `provider.enabled`. Point `provider.baseUrl`
+and `provider.apiKeyEnv` at any other HTTPS or loopback provider.
+
 ### Project layout
 
 - `src/` worker, CLI, HTTP server, store, capture, analysis, catalog, corpus, reports.
@@ -75,16 +77,10 @@ configure publication, then restart the worker.
 - `contributions/` dated upstream patches and receipts.
 - `okf/` repository knowledge bundle ([index](okf/index.md)).
 
-## Canonical documentation
+## Documentation
 
-Workspace-relative links to the single-source OKF notes:
-
-- [Project index](../../../../../docs/okf/filter-observatory/index.md)
-- [Design](../../../../../docs/okf/filter-observatory/design.md)
-- [Module interfaces](../../../../../docs/okf/filter-observatory/module-contracts.md)
-- [Verification and continuation](../../../../../docs/okf/filter-observatory/tasks/2026-11-21-initial-delivery.md)
-- [AdGuard and uBO Lite comparison](../../../../../docs/okf/filter-observatory/research/browser-blocker-comparison.md)
-- [Blocker contribution evidence](../../../../../docs/okf/filter-observatory/research/browser-blocker-contributions.md)
+- [Knowledge bundle](okf/index.md): architecture, commands and decisions.
+- [Companion extension](companion/README.md)
 - [Dated patches and verification receipts](contributions/browser-blockers/2026-11-22/manifest.json)
 
 ## License

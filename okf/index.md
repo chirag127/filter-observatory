@@ -1,5 +1,5 @@
 ---
-okf_version: "0.3"
+okf_version: '0.3'
 title: filter-observatory knowledge
 description: Repository-local knowledge for the Filter Observatory blocker audit tool.
 ---
@@ -12,7 +12,7 @@ Repository-local durable knowledge lives in this plain Markdown bundle.
 - Keep source context and uncertainty with each note; never store secrets or full transcripts.
 - Preserve existing notes and link historical documentation rather than moving or deleting it.
 - Auto-memory should contain only short pointers to this index and active context.
-- Shared workspace guidance and cross-repository navigation live in C:/ws/okf/index.md.
+- Shared guidance and cross-repository navigation live in the parent workspace's root OKF bundle.
 
 ## Topics
 

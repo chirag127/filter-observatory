@@ -1381,10 +1381,10 @@ export async function runQualification(
   const write = recorder.write.bind(recorder);
   const snapshot = path.join(output, 'session.private.json');
   const originalFetch = globalThis.fetch;
-  const debug = {
-    requests: process.env.SAP_PROXY_DEBUG_REQUESTS,
-    tools: process.env.SAP_PROXY_DEBUG_TOOLS,
-  };
+  // The proxy under test names its debug switches; the prefix is operator-configurable.
+  const debugPrefix = process.env.QUALIFICATION_PROXY_ENV_PREFIX ?? 'PROXY_';
+  const debugKeys = [`${debugPrefix}DEBUG_REQUESTS`, `${debugPrefix}DEBUG_TOOLS`];
+  const debug = Object.fromEntries(debugKeys.map((key) => [key, process.env[key]]));
   const controller = new AbortController();
   const cancel = () => controller.abort();
   const timer = setTimeout(cancel, budget.runMs);
@@ -1570,8 +1570,7 @@ export async function runQualification(
     sessionFile = path.resolve(proxyRoot, sessionFile || 'session.json');
     originalSession = await readFile(sessionFile);
     await writeFile(snapshot, originalSession, { mode: 0o600, flag: 'wx' });
-    process.env.SAP_PROXY_DEBUG_REQUESTS = '0';
-    process.env.SAP_PROXY_DEBUG_TOOLS = '0';
+    for (const key of debugKeys) process.env[key] = '0';
     const { ConfigStore, resolveOptions } = await import(
       pathToFileURL(path.join(proxyRoot, 'src/config.mjs'))
     );
@@ -1799,10 +1798,7 @@ export async function runQualification(
     }
     report.cleanup.instrumentationSettled = guard ? await guard.settle() : true;
     globalThis.fetch = originalFetch;
-    for (const [key, value] of [
-      ['SAP_PROXY_DEBUG_REQUESTS', debug.requests],
-      ['SAP_PROXY_DEBUG_TOOLS', debug.tools],
-    ]) {
+    for (const [key, value] of Object.entries(debug)) {
       if (value === undefined) delete process.env[key];
       else process.env[key] = value;
     }

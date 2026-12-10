@@ -21,7 +21,7 @@ Locate current canonical notes through the workspace instructions.
 - Keep top-300 cohorts reproducible: record ranking source/snapshot, selected pages, and
   blocker/list configuration alongside per-site outcomes. Do not imply universal list
   coverage from a bounded audit.
-- Keep SAP and other AI providers configurable. A configured model is not evidence of
+- Keep AI providers configurable. A configured model is not evidence of
   working vision or classification; record the capabilities actually validated.
 - Eligible automated reporting must follow verified maintainer requirements, deduplicate
   by finding and destination, retain submission receipts, and track follow-up. AdGuard

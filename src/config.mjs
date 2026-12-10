@@ -59,9 +59,9 @@ export const defaultConfig = Object.freeze({
   autoProcess: true,
   provider: {
     enabled: false,
-    baseUrl: 'http://127.0.0.1:8787/v1',
+    baseUrl: 'https://api.openai.com/v1',
     model: 'gpt-4.1',
-    apiKeyEnv: 'PROXY_API_KEY',
+    apiKeyEnv: 'OPENAI_API_KEY',
     outputMode: 'tool',
     vision: true,
     timeoutMs: 120000,

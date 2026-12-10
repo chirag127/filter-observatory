@@ -68,7 +68,7 @@ test('provider resolution uses only the named environment key without changing s
   initializeState(dir);
   const config = loadConfig(dir);
   const provider = resolveProvider(config, {
-    PROXY_API_KEY: 'fixture-secret',
+    OPENAI_API_KEY: 'fixture-secret',
     UNRELATED: 'private',
   });
   assert.equal(provider.apiKey, 'fixture-secret');
