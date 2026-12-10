@@ -36,6 +36,10 @@ Usage: node src/cli.mjs <command> [arguments] [--state-dir DIRECTORY]
   catalog health [--id LIST_ID] [--limit 25]
   reports                               Show the local report outbox
   report REPORT_ID                      Print a report's Markdown
+  prepare URL --category CATEGORY [--platforms uassets,adguard] [--selector CSS] [--screenshot URL]
+                                        Print pre-filled maintainer report links for a human to submit
+  platforms                             List maintainer platforms for prepare
+  rule DOMAIN [--type block|block-csp]  Print an adblock-syntax network rule
 
 Options: --compare (when importing a corpus), --source NAME, --snapshot ID,
          --state-dir DIRECTORY, --help
@@ -129,6 +133,11 @@ export async function main(argv = process.argv.slice(2)) {
       id: { type: 'string' },
       limit: { type: 'string' },
       'retry-failed': { type: 'boolean' },
+      category: { type: 'string' },
+      platforms: { type: 'string' },
+      selector: { type: 'string' },
+      screenshot: { type: 'string' },
+      type: { type: 'string' },
     },
   });
   const [command, action, input] = positionals;
@@ -151,8 +160,34 @@ export async function main(argv = process.argv.slice(2)) {
     'catalog',
     'reports',
     'report',
+    'prepare',
+    'platforms',
+    'rule',
   ]);
   if (!commands.has(command)) throw error('unknown_command', 'Unknown command; run --help');
+  if (['prepare', 'platforms', 'rule'].includes(command)) {
+    const { PLATFORMS, parsePlatforms, prepareReports, ruleFor } = await import('./prepare.mjs');
+    if (command === 'platforms')
+      print(
+        Object.values(PLATFORMS).map(({ id, name, issueType, accepts }) => ({
+          id,
+          name,
+          issueType,
+          accepts,
+        })),
+      );
+    if (command === 'rule') print(ruleFor(requireId(action, 'Domain'), values.type));
+    if (command === 'prepare')
+      print(
+        prepareReports(
+          requireId(action, 'URL'),
+          requireId(values.category, 'Category'),
+          parsePlatforms(values.platforms),
+          { selector: values.selector, screenshot: values.screenshot },
+        ),
+      );
+    return;
+  }
   const directory = resolve(values['state-dir'] || defaultStateDir());
   if (command === 'init') {
     print(initializeState(directory));

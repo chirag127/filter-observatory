@@ -28,6 +28,9 @@ for revision-bound checks, remaining work, and resumable run state.
 - **Report and follow up:** owner-specific eligibility, deduplication, paced publication,
   uncertain-send reconciliation, and receipt-linked follow-up are implemented. Fresh
   installations keep provider calls, browser changes, and publication disabled.
+  For one-off manual submissions across uBlock uAssets, AdGuard, EasyList, Fanboy, Brave,
+  DandelionSprout, Peter Lowe, and ph00lt0, use `prepare`, `platforms`, and `rule`
+  (merged from the retired `filter-report` CLI) to print pre-filled links for a human to review.
 
 Eligible AdGuard-specific findings target
 [AdguardTeam/AdguardFilters](https://github.com/AdguardTeam/AdguardFilters) directly.
@@ -50,6 +53,9 @@ npm start                        # same as: node src/cli.mjs serve
 npm test                         # node --test test/*.test.mjs
 npm run check                    # syntax check of cli.mjs and server.mjs
 npm run build:companion          # WXT companion build (Chrome)
+node src/cli.mjs platforms       # list manual report destinations
+node src/cli.mjs prepare https://example.com --category cookie-popup
+node src/cli.mjs rule ads.example.com
 ```
 
 ### Configuration
