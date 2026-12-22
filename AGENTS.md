@@ -1,87 +1,61 @@
 # Filter Observatory
 
-## Required reading and ownership
+## Commands
 
-Read the [workspace instructions](../../../../AGENTS.md).
-Preserve this project's repository identity and submodule registration during local path maintenance.
-Keep canonical research, design, and operational notes centralized in the workspace;
-do not copy research or create a project-local documentation mirror.
-Locate current canonical notes through the workspace instructions.
+Use the Node release range pinned in root and companion `package.json` files.
+
+- Install: `npm ci` and `npm --prefix companion ci`.
+- Focused tests: `node --test test/<name>.test.mjs`.
+- Root checks: `npm test`, `npm run check`, `npm run format:check`, `npm run lint`.
+- Explicit formatting: `npm run format` (CI checks; it does not apply fixes).
+- From `companion/`: `npm test`, `npm run compile`, `npm run build`,
+  `npm run build:firefox`, `npm run zip`, `npm run zip:firefox`.
+- Optional all-language check, with Docker's Linux daemon running:
+  `docker run --rm --platform linux/amd64 -v "${PWD}:/tmp/lint" -e APPLY_FIXES=none ghcr.io/oxsecurity/megalinter:v10.2.0`.
+
+Read [repository knowledge](./okf/index.md) and [workspace rules](C:/ws/AGENTS.md).
+This repository owns its architecture, setup, research, operational notes, and
+review lessons. Preserve its identity and submodule registration.
 
 ## Scope and evidence
 
-- The project has an initial implementation under delivery verification. Record
-  verified implementation, installation, test, and model capabilities separately;
-  the task ledger owns current outcomes and remaining runtime gaps.
-- Audit installed content blockers and filter-list maintenance, delivery, compatibility,
-  and effectiveness. Keep the audit focused on the recorded blocker/list configuration.
-- The selected architecture is a WXT companion extension plus a local worker. Initial
-  capture uses Ctrl+Q in the current signed-in Windows Chrome session; the AdGuard Chrome
-  extension is the initial audit target.
-- Keep top-300 cohorts reproducible: record ranking source/snapshot, selected pages, and
-  blocker/list configuration alongside per-site outcomes. Do not imply universal list
-  coverage from a bounded audit.
-- Keep AI providers configurable. A configured model is not evidence of
-  working vision or classification; record the capabilities actually validated.
-- Eligible automated reporting must follow verified maintainer requirements, deduplicate
-  by finding and destination, retain submission receipts, and track follow-up. AdGuard
-  findings target `AdguardTeam/AdguardFilters` directly; other destinations require their
-  own routing and eligibility evidence.
-- Preserve dry-run behavior, idempotency, rate limits, and last-known-good audit data.
-  Discovery alone does not authorize live browser/configuration changes, provider calls,
-  or upstream submissions; follow the task's explicit live-operation scope.
+- The architecture is a WXT companion plus local worker. Initial capture uses
+  Ctrl+Q in signed-in Windows Chrome; AdGuard Chrome is the initial audit target.
+- Record implementation, installation, tests, and model capabilities separately.
+  Configuration alone is not evidence of working vision or classification.
+- Keep top-300 cohorts reproducible: ranking source/snapshot, pages, blocker/list
+  configuration, and per-site outcomes. Never imply universal list coverage.
+- Maintainer requirements govern reporting. Deduplicate by finding and
+  destination, keep submission receipts, and track follow-up. AdGuard findings
+  target `AdguardTeam/AdguardFilters`; other routes need their own evidence.
+- Preserve dry-run behavior, idempotency, rate limits, and last-known-good data.
+  Discovery does not authorize browser/configuration changes, provider calls,
+  or upstream submissions. Follow explicit live-operation scope.
+- Live verification needs opt-in and fresh evidence directories. Read prior
+  receipts before retrying; do not rebuild merely because a session restarted.
 
-## Current catalog snapshots
+## Catalog snapshots
 
-Catalog discovery is additive by default. An authenticated discovery request with
-`current: true` and no snapshot override opts into canonical current discovery.
-GitHub sources resolve HEAD once and read that immutable revision. Only complete,
-error-free canonical discoveries can retire missing records previously managed by
-that source's current snapshots. Older, partial, manual, custom and pinned imports
-retain evidence without reactivating or replacing managed current records.
-Retirement preserves payloads and content-addressed history in the records store;
-`catalog({ includeRetired: true })` reads retired entries. Default catalog queries
-and report attribution exclude retired entries. A newer current snapshot can
-reactivate a reappearing record. Existing unmanaged data is never silently retired.
+- Discovery is additive by default. Authenticated `current: true` discovery,
+  without a snapshot override, opts into canonical current discovery.
+- Resolve GitHub HEAD once and read that immutable revision. Only complete,
+  error-free canonical discovery can retire absent records managed by that
+  source's current snapshots.
+- Older, partial, manual, custom, and pinned imports retain evidence without
+  reactivating or replacing managed current records. Never silently retire
+  unmanaged data.
+- Retirement preserves payloads and content-addressed history.
+  `catalog({ includeRetired: true })` reads retired entries. Default queries and
+  report attribution exclude them; newer current snapshots may reactivate them.
 
-## Commands
+## Tooling boundaries
 
-Use the pinned Node release range in `package.json` and `companion/package.json`.
-Verified focused checks use `node --test test/<name>.test.mjs`; full-root verification
-is `npm test` and `npm run check`, with its completion recorded in the task ledger.
-The companion's verified commands are `npm test`, `npm run compile`, `npm run build`,
-`npm run build:firefox`, `npm run zip`, and `npm run zip:firefox`, from `companion/`.
-Reuse matching package/test receipts rather than rebuilding because a session restarted.
-
-Install root and companion dependencies with `npm ci` and `npm --prefix companion ci`.
-From the root, run `npm run format:check` and `npm run lint` for blocking formatting and
-correctness checks across maintained root and companion sources. Run `npm run format`
-to apply the pinned Prettier style. ESLint uses recommended JavaScript/TypeScript rules
-plus strict equality, no `var`, and `prefer-const`; TypeScript type checking remains
-`npm --prefix companion run compile`. Formatting excludes contribution evidence,
-lockfiles, generated output, dependencies, secrets, and the exact CLAUDE.md overlay.
-MegaLinter v10.2.0 adds HTMLHint, Stylelint, JSONLint, Yamllint, Actionlint,
-Markdownlint, PSScriptAnalyzer and PowerShell formatting alongside the pinned
-workspace ESLint and Prettier. Its full image covers every maintained language
-currently present, not every possible language or historical contribution artifact.
-CI checks only, never applies fixes or commits, and retains lint reports. CI also
-runs root and companion offline tests, compilation, and both browser builds on the
-minimum supported Node 22 and 24 releases and pinned Node 26 release. Markdown lint
-allows only the inline HTML elements required by the hire-me footer.
-
-With Docker's Linux daemon running, check all languages from the repository root:
-
-```powershell
-docker run --rm --platform linux/amd64 -v "${PWD}:/tmp/lint" -e APPLY_FIXES=none ghcr.io/oxsecurity/megalinter:v10.2.0
-```
-
-The container installs locked root dependencies with lifecycle scripts disabled.
-Reports go to excluded `megalinter-reports/`. PowerShell uses PSScriptAnalyzer's
-`Invoke-Formatter` with `.powershell-formatter.psd1`; fixes are an explicit local
-operation, not a CI side effect. Local Docker verification requires a running daemon;
-a successful standalone lint command does not establish a successful container run.
-
-Locate setup, local configuration, and live-operation guidance in the canonical workspace notes.
-Live verification scripts require explicit opt-in and fresh evidence directories;
-inspect their previous receipts before retrying. Do not infer commands from shared
-scheduled-job policies.
+- Root formatting and ESLint cover maintained root and companion sources.
+  Companion type checking remains `npm --prefix companion run compile`.
+- MegaLinter reports go to ignored `megalinter-reports/`; its locked dependency
+  install disables lifecycle scripts. Standalone lint is not a Docker receipt.
+- PowerShell uses PSScriptAnalyzer `Invoke-Formatter` with
+  `.powershell-formatter.psd1`; fixes are explicit local operations.
+- Markdown lint allows only inline HTML needed by the hire-me footer. Keep
+  secrets, dependency trees, lockfiles, generated output, and contribution
+  evidence outside formatting scope.
