@@ -79,6 +79,38 @@ test('unknown platforms, categories and non-web URLs are rejected', () => {
   });
 });
 
+for (const [name, userinfo] of [
+  ['username only', 'synthetic-user'],
+  ['password only', ':synthetic-password'],
+  ['username and password', 'synthetic-user:synthetic-password'],
+  ['percent-encoded userinfo', 'synthetic%40user:synthetic%3Apassword'],
+]) {
+  test(`credential-bearing page URLs are rejected: ${name}`, () => {
+    for (const protocol of ['http:', 'https:']) {
+      const url = `${protocol}//${userinfo}@example.com/article?one=1&two=2#details`;
+      for (const id of Object.keys(PLATFORMS)) {
+        assert.throws(() => prepareReport(url, 'ad', id), { code: 'invalid_url' });
+      }
+      assert.throws(() => prepareReports(url, 'ad', ['uassets', 'adguard']), {
+        code: 'invalid_url',
+      });
+    }
+  });
+}
+
+test('CLI rejects credential-bearing page URLs without emitting reports or credentials', () => {
+  const result = spawnSync(
+    process.execPath,
+    [cli, 'prepare', 'https://synthetic-user:synthetic-password@example.com', '--category', 'ad'],
+    { encoding: 'utf8', timeout: 20000 },
+  );
+  assert.equal(result.status, 1);
+  assert.equal(result.stdout, '');
+  assert.equal(JSON.parse(result.stderr).error, 'invalid_url');
+  assert.equal(result.stderr.includes('synthetic-user'), false);
+  assert.equal(result.stderr.includes('synthetic-password'), false);
+});
+
 test('rule generation keeps every hostname character', () => {
   assert.equal(ruleFor('shop.example.com'), '||shop.example.com^');
   assert.equal(ruleFor('https://shop.example.com/path'), '||shop.example.com^');

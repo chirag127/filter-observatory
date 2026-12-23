@@ -103,6 +103,8 @@ function pageUrl(value) {
   }
   if (!['http:', 'https:'].includes(url.protocol))
     throw fail('invalid_url', 'URL must be an absolute http or https address');
+  if (url.username || url.password)
+    throw fail('invalid_url', 'URL must not contain a username or password');
   return url;
 }
 
