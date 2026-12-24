@@ -1,15 +1,13 @@
 :root {
-  --ink: #173448;
-  --muted: #526a7a;
-  --paper: #edf3f6;
-  --surface: #fff;
-  --line: #c4d3de;
-  --signal: #166d80;
-  --signal-soft: #e0f0f3;
-  --warning: #82571c;
-  --danger: #a1393d;
-  --radius: 10px;
-  font-family: 'Segoe UI Variable', 'Segoe UI', sans-serif;
+  --ink: var(--foreground);
+  --paper: var(--background);
+  --surface: var(--card);
+  --line: var(--border);
+  --signal: var(--primary);
+  --signal-soft: var(--accent);
+  --warning: var(--foreground);
+  --danger: var(--destructive);
+  font-family: var(--font-sans);
   color: var(--ink);
   background: var(--paper);
   font-size: 16px;
@@ -32,7 +30,7 @@ button {
   border-radius: 6px;
   padding: 0.55rem 0.9rem;
   background: var(--signal);
-  color: var(--surface);
+  color: var(--primary-foreground);
   cursor: pointer;
   min-height: 42px;
   font-weight: 600;
@@ -58,7 +56,7 @@ textarea,
 select {
   color: var(--ink);
   background: var(--surface);
-  border: 1px solid #849cad;
+  border: 1px solid var(--input);
   border-radius: 5px;
   min-height: 42px;
   padding: 0.55rem 0.7rem;
@@ -97,9 +95,11 @@ p {
 h1,
 h2,
 h3 {
-  font-family: Bahnschrift, 'Segoe UI Variable', 'Segoe UI', sans-serif;
+  font-family: inherit;
   line-height: 1.25;
   font-weight: 600;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
 }
 h1 {
   font-size: 1.45rem;
@@ -119,7 +119,7 @@ input:focus-visible,
 select:focus-visible,
 textarea:focus-visible,
 summary:focus-visible {
-  outline: 3px solid #168cb2;
+  outline: 3px solid var(--ring);
   outline-offset: 3px;
 }
 code,
@@ -147,7 +147,7 @@ pre {
 small,
 .form-note {
   font-size: 0.88rem;
-  color: var(--muted);
+  color: var(--muted-foreground);
 }
 [hidden] {
   display: none !important;
@@ -176,15 +176,20 @@ small,
   display: flex;
   gap: 1rem;
   align-items: center;
+  min-width: 0;
+}
+.identity > div {
+  min-width: 0;
 }
 .identity p {
   font-size: 0.85rem;
-  color: var(--muted);
+  color: var(--muted-foreground);
   margin-top: 0.2rem;
 }
 .aperture {
   width: 38px;
   height: 38px;
+  flex: 0 0 38px;
   border: 3px solid var(--signal);
   border-radius: 50%;
   position: relative;
@@ -206,11 +211,26 @@ small,
 .connection {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 0.7rem;
   font-size: 0.9rem;
+  min-width: 0;
+}
+.theme-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 400;
+  white-space: nowrap;
+}
+.theme-control select {
+  min-width: 7rem;
+  width: auto;
 }
 .connection [role='status'] {
-  color: var(--muted);
+  color: var(--muted-foreground);
 }
 .connect-panel {
   margin: 1.5rem clamp(1rem, 4vw, 3rem);
@@ -229,11 +249,23 @@ small,
   margin-bottom: 0.5rem;
 }
 .connect-panel p {
-  color: var(--muted);
+  color: var(--muted-foreground);
 }
 .inline {
   display: flex;
   gap: 0.6rem;
+}
+.inline > input {
+  flex: 1;
+  min-width: 0;
+}
+.inline > button {
+  flex-shrink: 0;
+}
+.connect-panel > *,
+.form-row > *,
+.section-heading > div {
+  min-width: 0;
 }
 .desk {
   max-width: 1680px;
@@ -254,12 +286,16 @@ small,
   text-align: left;
   background: transparent;
   border-color: transparent;
+  border-radius: 0;
   color: var(--ink);
   margin-bottom: 0.35rem;
 }
+.rail > button:hover:not(:disabled):not([aria-current='page']) {
+  background: var(--signal-soft);
+}
 .rail > button[aria-current='page'] {
-  background: var(--ink);
-  color: white;
+  background: var(--primary);
+  color: var(--primary-foreground);
 }
 .rail > button span {
   font-variant-numeric: tabular-nums;
@@ -278,7 +314,7 @@ small,
   font-size: 0.85rem;
 }
 .rail-context dt {
-  color: var(--muted);
+  color: var(--muted-foreground);
   margin-top: 0.6rem;
 }
 .rail-context dd {
@@ -287,7 +323,7 @@ small,
 }
 .capture-hint {
   font-size: 0.86rem;
-  color: var(--muted);
+  color: var(--muted-foreground);
 }
 main {
   min-width: 0;
@@ -302,7 +338,7 @@ main {
   margin-bottom: 1.6rem;
 }
 .section-heading p {
-  color: var(--muted);
+  color: var(--muted-foreground);
   margin-top: 0.45rem;
 }
 .section-heading > button {
@@ -318,6 +354,7 @@ main {
   overflow: hidden;
 }
 .observation-list {
+  min-width: 0;
   border-right: 1px solid var(--line);
   max-height: 75vh;
   overflow: auto;
@@ -389,29 +426,29 @@ main {
   vertical-align: middle;
 }
 .badge[data-tone='good'] {
-  background: #e3f1ed;
-  color: #1c634c;
-  border-color: #aad0c0;
+  background: var(--accent);
+  color: var(--accent-foreground);
+  border-color: var(--border);
 }
 .badge[data-tone='warn'] {
-  background: #fcf1db;
+  background: var(--muted);
   color: var(--warning);
-  border-color: #decba3;
+  border-color: var(--border);
 }
 .badge[data-tone='bad'] {
-  background: #fae8e9;
+  background: var(--card);
   color: var(--danger);
-  border-color: #dcb8b9;
+  border-color: var(--destructive);
 }
 .empty {
   padding: 2rem 1.5rem;
-  color: var(--muted);
+  color: var(--muted-foreground);
 }
 .message {
   margin: 1rem clamp(1rem, 4vw, 3rem);
   padding: 0.8rem 1rem;
-  border: 1px solid #dcb8b9;
-  background: #fae8e9;
+  border: 1px solid var(--destructive);
+  background: var(--card);
   color: var(--danger);
   border-radius: 6px;
   overflow-wrap: anywhere;
@@ -427,8 +464,8 @@ main {
   gap: 1rem;
   align-items: center;
   padding: 1rem;
-  background: #fcf1db;
-  border: 1px solid #decba3;
+  background: var(--muted);
+  border: 1px solid var(--border);
   border-radius: 6px;
   margin-bottom: 1rem;
 }
@@ -502,7 +539,7 @@ main {
   font-size: 0.9rem;
 }
 .record dt {
-  color: var(--muted);
+  color: var(--muted-foreground);
 }
 .record dd {
   margin: 0;
@@ -516,6 +553,8 @@ main {
   font-size: 0.9rem;
 }
 .table-wrap {
+  min-width: 0;
+  max-width: 100%;
   overflow-x: auto;
   border: 1px solid var(--line);
   background: var(--surface);
@@ -526,6 +565,7 @@ table {
   width: 100%;
   font-size: 0.9rem;
   text-align: left;
+  font-variant-numeric: tabular-nums;
 }
 th,
 td {
@@ -558,7 +598,7 @@ td pre {
   margin-top: 2rem;
   border-top: 1px solid var(--line);
   padding-top: 1rem;
-  color: var(--muted);
+  color: var(--muted-foreground);
   font-size: 0.9rem;
 }
 .activity ol {
@@ -578,7 +618,7 @@ td pre {
   padding: 2rem clamp(1rem, 4vw, 3rem);
   border-top: 1px solid var(--line);
   font-size: 0.88rem;
-  color: var(--muted);
+  color: var(--muted-foreground);
 }
 .hire-me h3 {
   font-size: 1rem;
@@ -651,8 +691,10 @@ td pre {
   .form-row {
     grid-template-columns: 1fr;
   }
-  .connection {
-    flex-wrap: wrap;
+  button,
+  input:not([type='checkbox']),
+  select {
+    min-height: 44px;
   }
   .rail {
     gap: 0.1rem;
@@ -713,9 +755,9 @@ td pre {
   color: var(--warning);
 }
 .message[data-kind='warning'] {
-  background: #fcf1db;
+  background: var(--muted);
   color: var(--warning);
-  border-color: #decba3;
+  border-color: var(--border);
 }
 .operation-panel {
   padding: 1.2rem;
@@ -765,4 +807,18 @@ td pre {
 }
 button {
   touch-action: manipulation;
+}
+@media (forced-colors: active) {
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  summary:focus-visible,
+  #workspace:focus-visible {
+    outline-color: Highlight;
+  }
+  .rail > button[aria-current='page'] {
+    border-color: Highlight;
+  }
 }

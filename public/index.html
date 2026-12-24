@@ -1,11 +1,13 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="oriz-static">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light" />
+    <meta name="color-scheme" content="light dark" />
     <title>Filter Observatory</title>
+    <link rel="stylesheet" href="/assets/oriz-design.css" />
     <link rel="stylesheet" href="/styles.css" />
+    <script src="/assets/theme.js"></script>
     <script type="module" src="/app.mjs"></script>
   </head>
   <body>
@@ -19,6 +21,13 @@
         </div>
       </div>
       <div class="connection">
+        <label class="theme-control" for="theme-choice">Theme
+          <select id="theme-choice">
+            <option value="system">System</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </label>
         <span id="connection-state" role="status">Worker disconnected</span
         ><button id="refresh" type="button" disabled>Refresh</button
         ><button id="disconnect" class="quiet" type="button" hidden>Disconnect</button>
@@ -28,7 +37,7 @@
     <section id="connection-panel" class="connect-panel" aria-labelledby="connect-heading">
       <div>
         <h2 id="connect-heading">Connect to your local worker</h2>
-        <p>
+        <p id="connect-description">
           The connection token is in <code>worker.token</code> in your state directory. It stays in
           this page's memory.
         </p>
@@ -41,6 +50,7 @@
             name="worker-token"
             type="password"
             autocomplete="off"
+            aria-describedby="connect-description"
             required
             spellcheck="false"
           /><button type="submit">Connect</button>
@@ -220,7 +230,15 @@
           </form>
           <div id="catalog-imports" aria-label="Latest catalog import outcomes"></div>
           <label for="catalog-search">Find an official name, source or owner</label
-          ><input id="catalog-search" type="search" placeholder="Search your imported catalog" />
+          ><input
+            id="catalog-search"
+            name="catalog-search"
+            type="search"
+            autocomplete="off"
+            spellcheck="false"
+            aria-describedby="catalog-scope"
+            placeholder="Search your imported catalog…"
+          />
           <p id="catalog-scope" class="form-note">
             Catalog membership is not proof that a list works in your blocker.
           </p>
