@@ -18,12 +18,14 @@
     "start": "node src/cli.mjs serve",
     "test": "node --test test/*.test.mjs",
     "check": "node --check src/cli.mjs && node --check src/server.mjs",
+    "sync:theme": "node public/assets/sync-oriz.mjs",
     "build:companion": "npm --prefix companion run build",
     "build:firefox": "npm --prefix companion run build:firefox",
     "zip:companion": "npm --prefix companion run zip",
     "zip:firefox": "npm --prefix companion run zip:firefox"
   },
   "dependencies": {
+    "@chirag127/oriz-theme": "file:vendor/chirag127-oriz-theme-0.1.0.tgz",
     "ajv": "8.18.0",
     "pngjs": "7.0.0"
   },
